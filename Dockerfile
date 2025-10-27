@@ -20,10 +20,6 @@ RUN bash -lc 'printf "[memory]\nmemorylimitmb = %s\n" "${MEM_LIMIT_MB}" > /var/o
 
 # Một số hệ thống cần tăng file handles (an toàn để có sẵn)
 RUN echo "fs.file-max = 65536" >> /etc/sysctl.conf
-
-# Khai báo mount point để Railway/Container platform map Volume vào
-VOLUME ["/var/opt/mssql"]
-
 USER mssql
 EXPOSE 1433
 
